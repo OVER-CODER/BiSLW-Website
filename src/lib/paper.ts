@@ -9,7 +9,7 @@ export const paper = {
   authors: [
     {
       name: 'Aryan Pandit',
-      url: null, // set to author website URL when available
+      url: 'https://over-coder.github.io',
       email: '23bec023@iiitdmj.ac.in',
     },
   ],

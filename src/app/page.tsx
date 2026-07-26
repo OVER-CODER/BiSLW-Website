@@ -7,9 +7,7 @@ import DatasetSetup from '@/components/DatasetSetup'
 import Results from '@/components/Results'
 import RegenerationResults from '@/components/RegenerationResults'
 import QualitativeResults from '@/components/QualitativeResults'
-import AttackVisualization from '@/components/AttackVisualization'
 import Analysis from '@/components/Analysis'
-import Conclusion from '@/components/Conclusion'
 import BibTeX from '@/components/BibTeX'
 import Footer from '@/components/Footer'
 
@@ -26,9 +24,7 @@ export default function HomePage() {
         <Results />
         <RegenerationResults />
         <QualitativeResults />
-        <AttackVisualization />
         <Analysis />
-        <Conclusion />
         <BibTeX />
       </main>
       <Footer />

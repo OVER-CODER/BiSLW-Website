@@ -22,7 +22,19 @@ export default function Footer() {
               {paper.shortName} &middot; {paper.conference} {paper.year}
             </p>
             <p className="mt-0.5">
-              {paper.authors.map((a) => a.name).join(', ')} &mdash; {paper.affiliationShort}
+              {paper.authors[0].url ? (
+                <a
+                  href={paper.authors[0].url ?? undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-text-secondary transition-colors focus:outline-none focus:underline"
+                >
+                  {paper.authors[0].name}
+                </a>
+              ) : (
+                paper.authors.map((a) => a.name).join(', ')
+              )}{' '}
+              &mdash; {paper.affiliationShort}
             </p>
           </div>
 
