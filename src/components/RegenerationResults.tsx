@@ -21,13 +21,13 @@ export default function RegenerationResults() {
           </p>
         </div>
 
-        <div className="max-w-content mx-auto">
+        <div className="max-w-4xl mx-auto">
           <FigureImage
             src="/regeneration_robustness.png"
             alt="Line plot showing bit accuracy (%) versus regeneration timestep (50–500) for four methods: LaWa (purple dashed), HiDDeN (red dash-dot), Stable Signature (green dotted), and BiSLW Ours (blue solid). BiSLW consistently outperforms the baselines across all timesteps, remaining above 96% through timestep 250 and reaching approximately 92% at timestep 500. HiDDeN degrades most sharply, falling to below 60% at timestep 500."
             caption="Bit accuracy as regeneration strength increases. BiSLW remains above 96% through t* = 250 and reaches 92% at t* = 500, outperforming LaWa, Stable Signature, and HiDDeN across all evaluated timesteps."
-            width={900}
-            height={560}
+            width={820}
+            height={510}
           />
 
           <p className="body-text text-sm mt-4 max-w-prose mx-auto">

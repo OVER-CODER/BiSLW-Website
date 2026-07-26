@@ -37,13 +37,13 @@ export default function AttackVisualization() {
         </div>
 
         {/* Large figure — allow click to expand */}
-        <div className="max-w-content mx-auto mb-8">
+        <div className="max-w-4xl mx-auto mb-8">
           <FigureImage
             src="/comprehensive_qualitative.png"
             alt="Qualitative watermark recovery across five scenes (coastal sunset, fireworks, cityscape, rooftop pool, rose) under Original, JPEG Q=80, Rotation 15°, and Regeneration t*=50 conditions. Each scene shows the image alongside a bit pattern grid where blue = embedded, green = correctly recovered, red = mismatch. JPEG shows near-perfect recovery across scenes. Rotation shows isolated single-bit errors. Regeneration at t*=50 shows strong recovery with at most one mismatch per scene."
             caption="Qualitative watermark recovery across five semantically diverse scenes. Blue blocks indicate embedded bits, green blocks indicate correctly recovered bits, and red blocks indicate mismatches. The figure is best viewed enlarged — click to expand."
-            width={1100}
-            height={2600}
+            width={920}
+            height={2180}
           />
         </div>
 

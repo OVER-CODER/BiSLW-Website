@@ -351,13 +351,13 @@ export default function Analysis() {
           {/* ─── Training Convergence ─── */}
           <SubHeading id="convergence">Stable Training</SubHeading>
 
-          <FigureImage
+              <FigureImage
             src="/training_convergence.png"
             alt="Training convergence plot showing three loss curves over 200 epochs: watermark recovery loss ℒ_w (blue solid), cross-band consistency loss ℒ_cons (red dashed), and latent fidelity loss ℒ_z (green dash-dot). All three decrease stably. ℒ_z converges fastest, plateauing around epoch 25. ℒ_w converges more gradually."
             caption="Training loss curves extended to 200 epochs to visualize long-term plateau behavior. Main experimental results use the epoch-40 checkpoint."
-            width={900}
-            height={560}
-            className="mb-4"
+                width={800}
+                height={500}
+                className="mb-4 max-w-4xl mx-auto"
           />
 
           <p className="body-text text-sm mb-2">
