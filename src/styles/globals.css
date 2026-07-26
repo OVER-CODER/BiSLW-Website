@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, sans-serif;
+    --font-jetbrains: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-text-primary;
+    font-family: var(--font-inter);
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Section containers */
+  .section-container {
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+  }
+
+  .prose-container {
+    @apply mx-auto w-full max-w-prose;
+  }
+
+  /* Section spacing */
+  .section-spacing {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /* Section heading styles */
+  .section-heading {
+    @apply text-h1 font-semibold text-text-primary tracking-tight mb-4;
+  }
+
+  .subsection-heading {
+    @apply text-h2 font-semibold text-text-primary tracking-tight mb-3;
+  }
+
+  .subsubsection-heading {
+    @apply text-h3 font-medium text-text-primary mb-2;
+  }
+
+  /* Body text */
+  .body-text {
+    @apply text-body-lg text-text-secondary leading-relaxed;
+  }
+
+  /* Math / formula blocks */
+  .formula-block {
+    @apply my-4 py-3 px-4 bg-white border border-border-subtle rounded font-mono text-sm text-text-primary overflow-x-auto;
+  }
+
+  .formula-inline {
+    @apply font-mono text-sm bg-white border border-border-subtle rounded px-1.5 py-0.5;
+  }
+
+  /* Research table styles */
+  .research-table {
+    @apply w-full text-sm border-collapse;
+  }
+
+  .research-table thead tr {
+    @apply border-b-2 border-text-primary;
+  }
+
+  .research-table thead th {
+    @apply py-3 px-3 text-left font-semibold text-text-primary text-xs uppercase tracking-wider;
+  }
+
+  .research-table thead th:not(:first-child) {
+    @apply text-center;
+  }
+
+  .research-table tbody tr {
+    @apply border-b border-border-subtle;
+  }
+
+  .research-table tbody tr:last-child {
+    @apply border-b-0;
+  }
+
+  .research-table tbody td {
+    @apply py-2.5 px-3 text-text-secondary;
+  }
+
+  .research-table tbody td:not(:first-child) {
+    @apply text-center font-mono text-xs;
+  }
+
+  .research-table tbody tr.highlighted {
+    @apply bg-accent-light;
+  }
+
+  .research-table tbody tr.highlighted td {
+    @apply text-text-primary font-medium;
+  }
+
+  /* Figure treatment */
+  .figure-wrapper {
+    @apply my-8 w-full;
+  }
+
+  .figure-caption {
+    @apply mt-3 text-sm text-text-tertiary text-center leading-relaxed max-w-prose mx-auto;
+  }
+
+  /* Metric row item */
+  .metric-item {
+    @apply text-center;
+  }
+
+  .metric-value {
+    @apply text-3xl font-semibold text-text-primary tracking-tight;
+  }
+
+  .metric-label {
+    @apply text-sm text-text-tertiary mt-1 font-medium;
+  }
+
+  .metric-sublabel {
+    @apply text-xs text-text-tertiary mt-0.5;
+  }
+
+  /* Separator */
+  .section-rule {
+    @apply border-0 border-t border-border-subtle;
+  }
+
+  /* Contribution item */
+  .contribution-item {
+    @apply flex gap-5 items-start;
+  }
+
+  .contribution-number {
+    @apply text-xs font-mono text-text-tertiary mt-1 flex-shrink-0 w-6;
+  }
+
+  /* Attack chip */
+  .attack-chip {
+    @apply inline-block text-xs font-mono px-2.5 py-1 rounded border border-border-subtle text-text-secondary bg-white;
+  }
+
+  /* Band label */
+  .band-label {
+    @apply text-xs uppercase tracking-widest font-semibold;
+  }
+
+  /* Lightbox backdrop */
+  .lightbox-backdrop {
+    @apply fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4;
+  }
+
+  /* Resource button */
+  .resource-btn {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium border border-border-subtle rounded
+    text-text-primary bg-white hover:border-accent hover:text-accent
+    transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+  }
+
+  .resource-btn-disabled {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium border border-border-subtle rounded
+    text-text-tertiary bg-surface cursor-not-allowed opacity-60;
+  }
+
+  /* Copy button */
+  .copy-btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-border-subtle rounded
+    text-text-secondary bg-white hover:border-accent hover:text-accent
+    transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-accent;
+  }
+
+  /* Navbar */
+  .nav-link {
+    @apply relative inline-flex items-center py-2 text-sm text-text-secondary transition-colors duration-200 focus:outline-none;
+  }
+
+  .nav-link.active {
+    @apply text-accent font-medium;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.2rem;
+    height: 1px;
+    background: theme('colors.accent');
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease, opacity 180ms ease;
+    opacity: 0.75;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    @apply text-accent;
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Tabular nums for tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar for code blocks */
+.bibtex-block::-webkit-scrollbar {
+  height: 4px;
+}
+.bibtex-block::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.bibtex-block::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 2px;
+}
